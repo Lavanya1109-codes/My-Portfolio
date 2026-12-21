@@ -16,6 +16,10 @@ software development, web technologies and building real-world projects.
 - 🛠️ Developing practical software projects.
 - 🎯 Aspiring Software Developer.
 
+**Live Website:**
+https://lavanya1109-codes.github.io/Full-Stack-Development/JavaScript/
+
+
 ## 🧰 Technologies & Tools
 
 ### Frontend
@@ -34,6 +38,7 @@ C | C++ | Java
 VS Code | Git | GitHub
 
 ## 💡 Featured Project
+
 
 ### InternMatch - Smart Internship Platform
 
