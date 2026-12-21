@@ -17,7 +17,7 @@ software development, web technologies and building real-world projects.
 - 🎯 Aspiring Software Developer.
 
 **Live Website:**
-https://lavanya1109-codes.github.io/Full-Stack-Development/JavaScript/
+https://lavanya1109-codes.github.io/My-Portfolio/My-Portfolio
 
 
 ## 🧰 Technologies & Tools
