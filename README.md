@@ -63,9 +63,8 @@ Express.js and MySQL.
 ## 🤝 Connect With Me
 
 - GitHub: https://github.com/Lavanya1109-codes
-- LinkedIn: Add your LinkedIn URL
-- Email: Add your email address
-
+- LinkedIn: https://www.linkedin.com/in/lavanya-a-2b3a52456/
+- Email: lavanyaaravabalan1109@gmail.com
 ---
 
 ⭐ Thank you for visiting my portfolio!
