@@ -1,15 +1,18 @@
 
-/* ==========================================
-   LAVANYA - PERSONAL PORTFOLIO
-   JavaScript Functionality
-========================================== */
+/* =========================================
+   LAVANYA A - PERSONAL PORTFOLIO
+   Navigation + Dual Theme + Footer
+========================================= */
 
-// ---------- MOBILE NAVIGATION ----------
+
+/* 1. MOBILE NAVIGATION */
 
 const menu = document.getElementById("menu");
 const navLinks = document.getElementById("navLinks");
 
 if (menu && navLinks) {
+
+    // Open and close mobile navigation
 
     menu.addEventListener("click", () => {
 
@@ -18,9 +21,10 @@ if (menu && navLinks) {
         menu.setAttribute("aria-expanded", isOpen);
 
         menu.textContent = isOpen ? "✕" : "☰";
+
     });
 
-    // Close menu after selecting a navigation link
+    // Close menu after clicking a link
 
     navLinks.querySelectorAll("a").forEach(link => {
 
@@ -31,6 +35,7 @@ if (menu && navLinks) {
             menu.setAttribute("aria-expanded", "false");
 
             menu.textContent = "☰";
+
         });
 
     });
@@ -38,15 +43,13 @@ if (menu && navLinks) {
 }
 
 
-// ---------- LIGHT AND DARK THEME ----------
+/* 2. LIGHT MODE AND DARK MODE */
 
 const themeToggle = document.getElementById("themeToggle");
 
-// Read previously saved theme
-
 const savedTheme = localStorage.getItem("portfolio-theme");
 
-// Apply saved theme
+// Apply saved theme when website opens
 
 if (savedTheme === "light") {
 
@@ -59,25 +62,44 @@ if (savedTheme === "light") {
 }
 
 
-// Update theme button appearance
+// Update theme button icon
 
 function updateThemeIcon() {
 
     if (!themeToggle) return;
 
-    const isLight = document.body.classList.contains("light-theme");
+    const isLight =
+        document.body.classList.contains("light-theme");
 
-    themeToggle.textContent = isLight ? "🌙" : "☀️";
+    if (isLight) {
 
-    themeToggle.setAttribute(
-        "aria-label",
-        isLight ? "Switch to dark theme" : "Switch to light theme"
-    );
+        themeToggle.textContent = "🌙";
 
-    themeToggle.setAttribute(
-        "title",
-        isLight ? "Switch to dark mode" : "Switch to light mode"
-    );
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to dark theme"
+        );
+
+        themeToggle.setAttribute(
+            "title",
+            "Switch to dark mode"
+        );
+
+    } else {
+
+        themeToggle.textContent = "☀️";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to light theme"
+        );
+
+        themeToggle.setAttribute(
+            "title",
+            "Switch to light mode"
+        );
+
+    }
 
 }
 
@@ -105,7 +127,7 @@ if (themeToggle) {
             isLight ? "light" : "dark"
         );
 
-        // Update button icon
+        // Update button
 
         updateThemeIcon();
 
@@ -114,7 +136,7 @@ if (themeToggle) {
 }
 
 
-// ---------- AUTOMATIC FOOTER YEAR ----------
+/* 3. AUTOMATIC FOOTER YEAR */
 
 const yearElement = document.getElementById("year");
 
@@ -125,7 +147,36 @@ if (yearElement) {
 }
 
 
-// ---------- CONSOLE MESSAGE ----------
+/* 4. CLOSE MOBILE MENU WHEN RESIZING */
 
-console.log("Portfolio website loaded successfully!");
-console.log("Light Mode and Dark Mode are ready!");
+window.addEventListener("resize", () => {
+
+    if (window.innerWidth > 760 && navLinks && menu) {
+
+        navLinks.classList.remove("open");
+
+        menu.setAttribute("aria-expanded", "false");
+
+        menu.textContent = "☰";
+
+    }
+
+});
+
+
+/* 5. WEBSITE LOADED MESSAGE */
+
+console.log("--------------------------------");
+
+console.log("Welcome to Lavanya's Portfolio!");
+
+console.log("Navigation: Ready");
+
+console.log("Dark Theme: Ready");
+
+console.log("Light Theme: Ready");
+
+console.log("JavaScript: Loaded Successfully");
+
+console.log("--------------------------------");
+
