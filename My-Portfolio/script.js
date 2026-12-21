@@ -1,24 +1,42 @@
+// =================================
+// LIGHT AND DARK THEME SWITCHER
+// =================================
 
-// Mobile navigation
-const menu = document.getElementById("menu");
-const navLinks = document.getElementById("navLinks");
+const themeToggle = document.getElementById("themeToggle");
 
-menu.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
+// Load previously selected theme
+const savedTheme = localStorage.getItem("portfolio-theme");
 
-    menu.setAttribute("aria-expanded", isOpen);
-    menu.textContent = isOpen ? "✕" : "☰";
+if (savedTheme === "light") {
+    document.body.classList.add("light-theme");
+}
+
+// Update button icon
+function updateThemeIcon() {
+    const isLight = document.body.classList.contains("light-theme");
+
+    themeToggle.textContent = isLight ? "🌙" : "☀️";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isLight ? "Switch to dark theme" : "Switch to light theme"
+    );
+}
+
+updateThemeIcon();
+
+// Switch theme when clicked
+themeToggle.addEventListener("click", () => {
+
+    document.body.classList.toggle("light-theme");
+
+    const isLight =
+        document.body.classList.contains("light-theme");
+
+    localStorage.setItem(
+        "portfolio-theme",
+        isLight ? "light" : "dark"
+    );
+
+    updateThemeIcon();
 });
-
-// Close navigation after selecting a section
-navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menu.setAttribute("aria-expanded", "false");
-        menu.textContent = "☰";
-    });
-});
-
-// Automatically update copyright year
-document.getElementById("year").textContent =
-    new Date().getFullYear();
