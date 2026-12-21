@@ -1,5 +1,5 @@
 
-# 👋 Hi, I'm Lavanya A.
+# 👋 Hi, I'm Lavanya A
 
 ### 💻 Computer Science Engineering Student | Aspiring Full Stack Developer
 
